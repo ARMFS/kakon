@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WRKSYS.COM — work on system.">
+
+<title>WRKSYS.COM · Work on System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+
+<style>
+
+    :root {
+        --bg: #000000; --fg: #22ff55; --hi: #ffffff; --dim: #40e0d0; --red: #ff3030;
+        --font: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        --size: clamp(11px, 1.3vw, 20px);
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; min-height: 100vh; padding: 24px; display: grid; place-items: center;
+        background: var(--bg); color: var(--fg); overflow-x: hidden;
+        font: 400 var(--size)/1.6 var(--font);    -webkit-font-smoothing: antialiased;
+    }
+    body::after {
+        content: ''; position: fixed; inset: 0; pointer-events: none;
+        background:
+            radial-gradient(ellipse 75% 70% at 50% 50%, transparent 58%, rgb(0 0 0 / 0.35) 100%),
+            repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+    }
+
+    .scr { width: 100ch; max-width: 100%; height: min(88vh, 46em); display: flex; flex-direction: column; }
+    .banner { margin: auto 0; align-self: center; font: inherit; font-weight: 600; line-height: 1.25; white-space: pre; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .bsd { align-self: flex-end; margin-right: 3ch; color: #8a8a8a; }
+
+    form { margin-top: 2em; }
+    .cols { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 3ch 0 5ch; }
+    .ln { white-space: pre; min-height: 1.6em; }
+    .cols .ln { padding-block: 0.18em; }
+    .ln b, .val { color: var(--hi); font-weight: 400; }
+    .field {
+        width: 22ch; padding: 0; font: inherit; color: var(--hi); background: transparent;
+        border: 0; border-bottom: 1px solid var(--fg); border-radius: 0; outline: none; caret-color: var(--fg); caret-shape: block;
+    }
+    .field:focus { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+    .field:-webkit-autofill { -webkit-text-fill-color: var(--hi); -webkit-box-shadow: 0 0 0 99em var(--bg) inset; transition: background-color 9999s; }
+    .ts { display: flex; justify-content: center; margin-top: 1.6em; }
+    .ts + .foot { margin-top: 1em; }
+    .msg { margin: 1.2em 3ch 0 5ch; min-height: 1.6em; color: var(--red); white-space: pre-wrap; }
+    .enter { text-align: right; }
+    .enter button {
+        padding: 0; font: inherit; color: var(--fg); background: none; border: 0; cursor: pointer;
+    }
+    .enter button:hover, .enter button:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+    .foot { margin: 2.4em 0 0; text-align: center; }
+    .foot a { color: inherit; text-decoration: none; }
+    .foot a:hover, .foot a:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+    p { margin: 0; }
+
+    @media (max-width: 720px) {
+        body { font-size: 15px; padding: 12px; }
+        .scr { width: 100%; height: auto; }
+        .banner { margin: 0; font-size: calc((100vw - 28px) / 90 / 0.6); }
+        form { margin-top: 2.6em; }
+        .cols { flex-direction: column; gap: 1.3em; padding: 0; }
+        .msg { margin-left: 0; margin-right: 0; }
+        .field { width: 14ch; }
+        .enter { padding-left: 0; margin-top: 0.6em; }
+    }
+</style>
+</head>
+<body>
+<main class="scr">
+    <div class="bsd" title="B'siyata D'shmaya">BS"D</div>
+    <h1 class="vh">WRKSYS.COM · Work on System</h1>
+    <pre class="banner" aria-hidden="true">       WWW         WWW  RRRRRRRRRR    KKK     KKK    SSSSSSSS   YYY     YYY    SSSSSSSS
+      WWW         WWW  RRR     RRR   KKK    KKK   SSS     SSS   YYY   YYY   SSS     SSS
+     WWW   WWW   WWW  RRR     RRR   KKK   KKK    SSS            YYY YYY    SSS
+    WWW  WWWWW  WWW  RRR    RRR    KKKKKKKK       SSSSSSS       YYYYY       SSSSSSS
+   WWW WWW WWW WWW  RRRRRRRRR     KKK  KKK             SSS      YYY              SSS
+  WWWWWW   WWWWWW  RRR   RRR     KKK   KKK            SSS      YYY              SSS
+ WWWWW     WWWWW  RRR    RRR    KKK    KKK   SSS     SSS      YYY      SSS     SSS
+WWWW       WWWW  RRR     RRR   KKK     KKK    SSSSSSSS       YYY        SSSSSSSS </pre>
+
+    <form novalidate>
+        <div class="cols">
+            <div>
+                <div class="ln">System<span class="ldr">  . . . . : </span><span class="val">WRKSYS.COM</span></div>
+                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">CRM TUI</span></div>
+                <div class="ln">Device<span class="ldr">  . . . . : </span><span class="val">DSP01</span></div>
+            </div>
+            <div>
+                <div class="ln"><label for="id_username">User<span class="ldr">  . . . . . : </span></label><input class="field" type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" spellcheck="false" value="" required autofocus></div>
+                <div class="ln"><label for="id_password">Password<span class="ldr">  . . . : </span></label><input class="field" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+                <div class="ln enter"><button type="submit">Enter=Sign on</button></div>
+            </div>
+        </div>
+
+        <p class="msg" role="alert"></p>
+
+        <p class="foot"><a href="https://wrksys.com" target="_blank" rel="noopener">© WRKSYS.COM - WORK ON SYSTEM</a></p>
+    </form>
+</main>
+<script>
+    // a landing page for now: no sign-on behind it yet
+    document.querySelector('form').addEventListener('submit', e => {
+        e.preventDefault();
+        const m = document.querySelector('.msg');
+        m.style.color = 'var(--hi)';
+        m.textContent = 'WRKSYS is coming soon.';
+    });
+</script>
+</body>
+</html>
