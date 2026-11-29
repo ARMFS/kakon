@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<!-- WRKCLI sign-on: the AS/400 sign-on screen, green on black. Coming soon: no sign-in yet. One self-contained page: HTML + CSS, no scripts. Font: IBM Plex Mono
-     (Google Fonts); the logo's box-drawing characters come from Andale Mono / Courier New / the system monospace. -->
+<!-- WRKCLI sign-on: the AS/400 sign-on screen, green on black, as on the CRM. Not live yet: Enter shows "WRKCLI is coming soon!"
+     on the message line. One self-contained page (HTML, CSS, a few lines of script). Font: IBM Plex Mono (Google Fonts); the logo's
+     box-drawing characters come from Andale Mono / Courier New / the system monospace. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="WRKCLI — work with clients. Coming soon.">
 
-<title>WRKCLI · Coming soon</title>
+<title>Sign On · WRKCLI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -46,10 +47,7 @@
               font-size: calc(var(--size) * 88 / 45); font-weight: 400; line-height: 1.05; letter-spacing: 0; white-space: pre; }
     .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-    form, .form { margin-top: 2em; }
-    .soon { color: var(--hi); font-weight: 600; }   /* where User and Password will be: the news, and the cursor waiting */
-    .soon::after { content: '█'; margin-left: 0.5ch; color: var(--fg); animation: blink 1.1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+    form { margin-top: 2em; }
     .cols { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 3ch 0 5ch; }
     .ln { white-space: pre; min-height: 1.6em; }
     .cols .ln { padding-block: 0.18em; }   /* the field rows: a little room between them (user: "too tight", then "too much, in between"); both columns, so they stay level */
@@ -63,6 +61,7 @@
     .ts { display: flex; justify-content: center; margin-top: 1.6em; }   /* Cloudflare's check, in the middle above the footer (user) */
     .ts + .foot { margin-top: 1em; }
     .msg { margin: 1.2em 3ch 0 5ch; min-height: 1.6em; color: var(--red); white-space: pre-wrap; }
+    .msg.soon { color: var(--hi); font-weight: 600; }   /* Enter: the news, on the message line */
     .enter { text-align: right; }   /* the third row, under the fields, flush with their right edge (user) */
     .enter button {
         padding: 0; font: inherit; color: var(--fg); background: none; border: 0; cursor: pointer;
@@ -88,7 +87,7 @@
 </head>
 <body>
 <main class="scr">
-    <h1 class="vh">WRKCLI · Work with clients · Coming soon</h1>
+    <h1 class="vh">WRKCLI · ARMFS.NET · Sign on</h1>
     <pre class="banner" aria-hidden="true">██╗    ██╗██████╗ ██╗  ██╗ ██████╗██╗     ██╗
 ██║    ██║██╔══██╗██║ ██╔╝██╔════╝██║     ██║
 ██║ █╗ ██║██████╔╝█████╔╝ ██║     ██║     ██║
@@ -96,21 +95,34 @@
 ╚███╔███╔╝██║  ██║██║  ██╗╚██████╗███████╗██║
  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚═╝</pre>
 
-    <div class="form">
+    <form id="signon" action="#" method="post" novalidate>
         <div class="cols">
             <div>
                 <div class="ln">System<span class="ldr">  . . . . : </span><span class="val">WRKCLI</span></div>
-                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">TUI CRM</span></div>
+                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">CRM TUI</span></div>
                 <div class="ln">Device<span class="ldr">  . . . . : </span><span class="val">DSP0001</span></div>
             </div>
             <div>
-                <div class="ln soon">WRKCLI is coming soon!</div>
+                <div class="ln"><label for="id_username">User<span class="ldr">  . . . . . : </span></label><input class="field" type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" spellcheck="false" value="" required autofocus></div>
+                <div class="ln"><label for="id_password">Password<span class="ldr">  . . . : </span></label><input class="field" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+                <div class="ln enter"><button type="submit">Enter=Sign on</button></div>
             </div>
         </div>
 
-        <p class="msg"></p>
+        <p class="msg" role="alert"></p>
+        
         <p class="foot"><a href="https://wrkcli.com" target="_blank" rel="noopener">© WRKCLI.COM - WORK WITH CLIENTS</a></p>
-    </div>
+    </form>
 </main>
+<script>
+// No sign-in yet: Enter (or Enter=Sign on), with or without a user and password, says so on the message line.
+document.getElementById('signon').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.querySelector('.msg');
+    msg.textContent = 'WRKCLI is coming soon!';
+    msg.className = 'msg soon';
+    document.getElementById('id_password').value = '';
+});
+</script>
 </body>
 </html>
