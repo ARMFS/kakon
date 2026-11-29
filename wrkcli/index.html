@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- WRKCLI sign-on: the AS/400 sign-on screen, green on black. One self-contained page: HTML + CSS, no scripts. Font: IBM Plex Mono
+<!-- WRKCLI sign-on: the AS/400 sign-on screen, green on black. Coming soon: no sign-in yet. One self-contained page: HTML + CSS, no scripts. Font: IBM Plex Mono
      (Google Fonts); the logo's box-drawing characters come from Andale Mono / Courier New / the system monospace. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ARMFS.NET — sign on.">
+<meta name="description" content="WRKCLI — work with clients. Coming soon.">
 
-<title>Sign On · ARMFS.NET</title>
+<title>WRKCLI · Coming soon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -46,7 +46,10 @@
               font-size: calc(var(--size) * 88 / 45); font-weight: 400; line-height: 1.05; letter-spacing: 0; white-space: pre; }
     .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-    form { margin-top: 2em; }
+    form, .form { margin-top: 2em; }
+    .soon { color: var(--hi); font-weight: 600; }   /* where User and Password will be: the news, and the cursor waiting */
+    .soon::after { content: '█'; margin-left: 0.5ch; color: var(--fg); animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
     .cols { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 3ch 0 5ch; }
     .ln { white-space: pre; min-height: 1.6em; }
     .cols .ln { padding-block: 0.18em; }   /* the field rows: a little room between them (user: "too tight", then "too much, in between"); both columns, so they stay level */
@@ -85,7 +88,7 @@
 </head>
 <body>
 <main class="scr">
-    <h1 class="vh">WRKCLI · Sign on</h1>
+    <h1 class="vh">WRKCLI · Work with clients · Coming soon</h1>
     <pre class="banner" aria-hidden="true">██╗    ██╗██████╗ ██╗  ██╗ ██████╗██╗     ██╗
 ██║    ██║██╔══██╗██║ ██╔╝██╔════╝██║     ██║
 ██║ █╗ ██║██████╔╝█████╔╝ ██║     ██║     ██║
@@ -93,24 +96,21 @@
 ╚███╔███╔╝██║  ██║██║  ██╗╚██████╗███████╗██║
  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚═╝</pre>
 
-    <form action="#" method="post" novalidate>   <!-- point action at your own sign-in handler -->
+    <div class="form">
         <div class="cols">
             <div>
                 <div class="ln">System<span class="ldr">  . . . . : </span><span class="val">WRKCLI</span></div>
-                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">CRM INS</span></div>
+                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">TUI CRM</span></div>
                 <div class="ln">Device<span class="ldr">  . . . . : </span><span class="val">DSP0001</span></div>
             </div>
             <div>
-                <div class="ln"><label for="id_username">User<span class="ldr">  . . . . . : </span></label><input class="field" type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" spellcheck="false" value="" required autofocus></div>
-                <div class="ln"><label for="id_password">Password<span class="ldr">  . . . : </span></label><input class="field" type="password" name="password" id="id_password" autocomplete="current-password" required></div>
-                <div class="ln enter"><button type="submit">Enter=Sign on</button></div>
+                <div class="ln soon">WRKCLI is coming soon!</div>
             </div>
         </div>
 
-        <p class="msg" role="alert"></p>
-        
+        <p class="msg"></p>
         <p class="foot"><a href="https://wrkcli.com" target="_blank" rel="noopener">© WRKCLI.COM - WORK WITH CLIENTS</a></p>
-    </form>
+    </div>
 </main>
 </body>
 </html>
