@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- WRKCLI sign-on: the AS/400 sign-on screen, green on black, as on the CRM. Not live yet: Enter shows "WRKCLI is coming soon!"
-     on the message line. One self-contained page (HTML, CSS, a few lines of script). Font: IBM Plex Mono (Google Fonts); the logo's
+<!-- WRKCLI sign-on, as on the CRM: off-white on charcoal. Not live yet: Enter shows "WRKCLI is coming soon!" on the message
+     line. One self-contained page (HTML, CSS, a few lines of script). Font: IBM Plex Mono (Google Fonts); the logo's
      box-drawing characters come from Andale Mono / Courier New / the system monospace. -->
 <html lang="en">
 <head>
@@ -19,7 +19,8 @@
           window (user: not full screen, not small; no glowing card). The colors are the IBM AS/400 theme's own
           (static/terminal/terminal.css, html.as400d). ── */
     :root {
-        --bg: #000000; --fg: #ffffff; --hi: #ffffff; --dim: #40e0d0; --red: #ff3030;
+        --bg: #141618; --fg: #ebf1f2; --hi: #ffffff; --dim: #929da1; --red: #ff6a64;   /* off-white on charcoal (user, 2026-11-29: "change the
+            login screen to white, and all the text"; softened: Xerox Alto's off-white and red, a charcoal not pitch black) */
         --font: "IBM Plex Mono", ui-monospace, Menlo, monospace;
         --size: clamp(11px, 1.3vw, 20px);   /* 100 columns: about three quarters of the window across (user: not full screen, not small) */
     }
@@ -42,9 +43,9 @@
        box-drawing or █ glyphs: Andale Mono draws them (Courier New on Windows), at Plex's own 0.6em so the spaces and the
        shadows line up (Menlo's are a hair wider: they drifted 2px by the end of a row). line-height 1.05: its boxes are
        taller than that, so the ║ lines and blocks meet row to row. 400: Andale has no bold (a fake one smears the lines).
-       As wide as the old big letters were (88 columns of the text). */
+       Seven tenths as wide as the old big letters were (88 columns of the text): not so loud (user). */
     .banner { margin: auto 0; align-self: center; font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Andale Mono', 'Courier New', monospace;
-              font-size: calc(var(--size) * 88 / 45); font-weight: 400; line-height: 1.05; letter-spacing: 0; white-space: pre; }
+              font-size: calc(var(--size) * 88 / 45 * 0.7); font-weight: 400; line-height: 1.05; letter-spacing: 0; white-space: pre; }
     .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     form { margin-top: 2em; }
@@ -56,7 +57,8 @@
         width: 22ch; padding: 0; font: inherit; color: var(--hi); background: transparent;   /* room to type (user) */
         border: 0; border-bottom: 1px solid var(--fg); border-radius: 0; outline: none; caret-color: var(--fg); caret-shape: block;
     }
-    .field:focus { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+    .field:focus { background: color-mix(in srgb, var(--fg) 16%, transparent); }   /* where you type: a solid fill */
+    .cols > div:first-child { opacity: 0.5; }   /* System, Subsystem, Device: there, but quiet; User and Password are what you look at */
     .field:-webkit-autofill { -webkit-text-fill-color: var(--hi); -webkit-box-shadow: 0 0 0 99em var(--bg) inset; transition: background-color 9999s; }
     .ts { display: flex; justify-content: center; margin-top: 1.6em; }   /* Cloudflare's check, in the middle above the footer (user) */
     .ts + .foot { margin-top: 1em; }
@@ -99,7 +101,7 @@
         <div class="cols">
             <div>
                 <div class="ln">System<span class="ldr">  . . . . : </span><span class="val">WRKCLI</span></div>
-                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">CRM TUI</span></div>
+                <div class="ln">Subsystem<span class="ldr"> . . . : </span><span class="val">CRM+TUI</span></div>
                 <div class="ln">Device<span class="ldr">  . . . . : </span><span class="val">DSP0001</span></div>
             </div>
             <div>
