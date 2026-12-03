@@ -4,7 +4,9 @@
      random each visit, never the last one) and a few lines of script. Fonts: Monoton and IBM Plex Mono (Google Fonts).
      THE LOOK: charcoal on light gray, the tagline blue ("inv"). Another: change "inv" on <html> below to carbon (IBM
      Carbon blue), carbon-warm, alto, dos, as400, bloomberg (those four: white on black) or macse — or try one in the
-     browser with ?look=carbon at the end of the address. The icons are in images/. -->
+     browser with ?look=carbon at the end of the address. The icons are in images/: WRKSYS's prompt in MODERN's blue on its
+     black (user: "give WRKCLI the blue or white icon"; WRKSYS keeps its green). At the foot, the status line as armfs.net's:
+     SYSTEM: WRKCLI.COM, POWERED BY WRKSYS.COM, the clock (user). -->
 <html lang="en" class="signon inv">
 <head>
 <meta charset="UTF-8">
@@ -52,7 +54,7 @@
     }
     * { box-sizing: border-box; }
     body {
-        margin: 0; min-height: 100vh; padding: 32px 24px; display: grid; place-items: center;
+        margin: 0; min-height: 100vh; padding: 32px 24px; display: grid; grid-template-rows: 1fr auto; place-items: center;
         background: var(--page); color: var(--text); font: 500 16px/1.5 var(--mono);
         -webkit-font-smoothing: antialiased; position: relative; isolation: isolate; overflow-x: hidden;
     }
@@ -140,11 +142,23 @@
     button:focus-visible { outline: 2px solid var(--word); outline-offset: 2px; }
     .msg { margin: 0; min-height: 1.5em; color: var(--red); font-size: 14px; text-align: center; }
     .ts { display: flex; justify-content: center; }
-    .foot { margin: 28px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-    .foot a { color: var(--quiet); text-decoration: none; }
-    .foot a:hover, .foot a:focus-visible { color: var(--word); outline: none; }
-    /* the system's name, discreetly (user) */
-    .sys { margin: 6px 0 0; font-size: 12px; color: var(--quiet); }
+    /* the status line at the foot, as armfs.net's (the CRM's theme/_status_line_css.html; user: "both should have a footer
+       like WRKSYS"): SYSTEM: on the left, the middle, the clock on the right, a line over it; one under the other when narrow */
+    .oia {
+        grid-row: 2; justify-self: stretch; margin: 0 max(0px, 6vw - 24px); padding-top: 8px; border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: baseline; gap: 2ch;
+        font: 500 12px/1.5 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--quiet);
+    }
+    .oia > * { white-space: nowrap; }
+    .oia b { font-weight: 500; color: var(--ink); }
+    .oia .clock { justify-self: end; white-space: pre; }
+    .oia a { color: var(--quiet); text-decoration: none; }
+    .oia a b { transition: color 0.12s; }
+    .oia a:hover, .oia a:focus-visible, .oia a:hover b, .oia a:focus-visible b { color: var(--tag, var(--word)); outline: none; }
+    @media (max-width: 640px) {
+        .oia { grid-template-columns: 1fr; justify-items: center; gap: 4px; text-align: center; }
+        .oia .clock { justify-self: center; }
+    }
     p { margin: 0; }
     @media (max-width: 560px) { :root { --w: 19vw; } form { margin-top: 13vw; } }
     .msg.soon { color: var(--btn, var(--word)); font-weight: 600; }   /* Sign on: the news, on the message line */
@@ -242,9 +256,12 @@
         <button type="submit">Sign on</button>
         <p class="msg" role="alert"></p>
     </form>-->
-    <p class="foot"><a href="https://wrksys.com">© WRKSYS INC.</a></p>
-    <!--<p class="sys">System: WRKCLI.COM</p>-->
 </main>
+<div class="oia">
+    <span class="system">System: <b>WRKCLI.COM</b></span>
+    <a class="powered" href="https://wrksys.com">Powered by <b>WRKSYS.COM</b></a>
+    <span class="clock" id="clock">&nbsp;</span>
+</div>
 <script>
 (function () {
     var html = document.documentElement;
@@ -258,6 +275,13 @@
     var now = new Date(), hour = now.getHours() + now.getMinutes() / 60, sun = SUN[now.getMonth()];
     html.classList.add(hour >= sun[0] && hour < sun[1] - 0.25 ? 't-day' : 't-night');
     html.classList.add('s-' + ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][now.getMonth()]);
+    // the clock in the status line: MM/DD/YY  HH:MM, on this computer's time (as armfs.net's)
+    var clock = document.getElementById('clock');
+    function tick() {
+        var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+        clock.textContent = p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + String(d.getFullYear()).slice(2) + '  ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    tick(); setInterval(tick, 15000);
     // one of the nine scenes, never the one this browser saw last
     var last = null;
     try { last = localStorage.getItem('wrkcli-scene'); } catch (e) {}
