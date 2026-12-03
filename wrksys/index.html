@@ -3,11 +3,14 @@
      just the word, the line under it and the footer (the form is commented out below: put it back and Sign on says
      "WRKSYS is coming soon!" on the message line). One self-contained page: HTML, CSS, the nine background scenes (one at
      random each visit, never the last one) and a few lines of script. Fonts: Monoton and IBM Plex Mono (Google Fonts).
-     THE LOOK: INDUSTRIAL, dark: white on black, the line under the word green ("as400"). Another: change "as400" on
-     <html> below to alto (MODERN at night, blue), dos (TERMINAL, cyan), bloomberg (FINANCIAL, orange), inv (MODERN by
-     day: charcoal on light gray), carbon (STUDIO COOL), carbon-warm (STUDIO WARM) or macse — or try one in the browser
-     with ?look=dos at the end of the address. The icons are in images/: WRKSYS's green prompt on black. -->
-<html lang="en" class="signon as400">
+     THE LOOK: MODERN, as the CRM wears it on AUTO (user, 2026-12-02: "the same styling colors as the MODERN theme, not
+     the INDUSTRIAL"): by day its light gray, charcoal with the line under the word in its blue ("inv"); from 15 minutes
+     before sunset, its black, white with a lighter blue ("alto"); by Montreal's hours (the script in <head>). Try another in
+     the browser with ?look=… at the end of the address: inv, alto, dos (TERMINAL, cyan), as400 (INDUSTRIAL, green),
+     bloomberg (FINANCIAL, orange), carbon (STUDIO COOL), carbon-warm (STUDIO WARM) or macse. The icons are in images/:
+     WRKSYS's green prompt on black, kept green whatever the look (user: "keep the favicon green, I like that"). At the
+     foot, the status line as armfs.net's: SYSTEM: WRKSYS.COM, © WRKSYS INC., the clock (user). -->
+<html lang="en" class="signon alto">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,7 +57,7 @@
     }
     * { box-sizing: border-box; }
     body {
-        margin: 0; min-height: 100vh; padding: 32px 24px; display: grid; place-items: center;
+        margin: 0; min-height: 100vh; padding: 32px 24px; display: grid; grid-template-rows: 1fr auto; place-items: center;
         background: var(--page); color: var(--text); font: 500 16px/1.5 var(--mono);
         -webkit-font-smoothing: antialiased; position: relative; isolation: isolate; overflow-x: hidden;
     }
@@ -142,15 +145,44 @@
     button:focus-visible { outline: 2px solid var(--word); outline-offset: 2px; }
     .msg { margin: 0; min-height: 1.5em; color: var(--red); font-size: 14px; text-align: center; }
     .ts { display: flex; justify-content: center; }
-    .foot { margin: 28px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-    .foot a { color: var(--quiet); text-decoration: none; }
-    .foot a:hover, .foot a:focus-visible { color: var(--word); outline: none; }
-    /* the system's name, discreetly (user) */
-    .sys { margin: 6px 0 0; font-size: 12px; color: var(--quiet); }
+    /* the status line at the foot, as armfs.net's (the CRM's theme/_status_line_css.html; user: "both should have a footer
+       like WRKSYS"): SYSTEM: on the left, the middle, the clock on the right, a line over it; one under the other when narrow */
+    .oia {
+        grid-row: 2; justify-self: stretch; margin: 0 max(0px, 6vw - 24px); padding-top: 8px; border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: baseline; gap: 2ch;
+        font: 500 12px/1.5 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--quiet);
+    }
+    .oia > * { white-space: nowrap; }
+    .oia b { font-weight: 500; color: var(--ink); }
+    .oia .clock { justify-self: end; white-space: pre; }
+    .oia a { color: var(--quiet); text-decoration: none; }
+    .oia a b { transition: color 0.12s; }
+    .oia a:hover, .oia a:focus-visible, .oia a:hover b, .oia a:focus-visible b { color: var(--tag, var(--word)); outline: none; }
+    @media (max-width: 640px) {
+        .oia { grid-template-columns: 1fr; justify-items: center; gap: 4px; text-align: center; }
+        .oia .clock { justify-self: center; }
+    }
     p { margin: 0; }
     @media (max-width: 560px) { :root { --w: 19vw; } form { margin-top: 13vw; } }
     .msg.soon { color: var(--btn, var(--word)); font-weight: 600; }   /* Sign on: the news, on the message line */
 </style>
+<script>
+/* the look and the sky, before anything shows: MODERN by day (inv) or at night (alto), as the CRM's AUTO, by this
+   computer's clock on Montreal's hours (roughly, by month: dark from 15 minutes before sunset), or ?look=… to try
+   another; the sun or the moon and stars, and the season (snow in winter, blossoms in spring, fireflies in summer) */
+(function () {
+    var html = document.documentElement;
+    var SUN = [[7.5, 16.7], [7, 17.4], [6.3, 18], [6.3, 19.6], [5.5, 20.2], [5.1, 20.75], [5.3, 20.7], [6, 20], [6.7, 19.1], [7.3, 18.2], [6.9, 16.5], [7.5, 16.25]];
+    var now = new Date(), hour = now.getHours() + now.getMinutes() / 60, sun = SUN[now.getMonth()];
+    var day = hour >= sun[0] && hour < sun[1] - 0.25;
+    var looks = ['carbon', 'carbon-warm', 'inv', 'alto', 'dos', 'as400', 'bloomberg', 'macse'];
+    var asked = new URLSearchParams(location.search).get('look');
+    html.classList.remove('alto');
+    html.classList.add(looks.indexOf(asked) >= 0 ? asked : (day ? 'inv' : 'alto'));
+    html.classList.add(day ? 't-day' : 't-night');
+    html.classList.add('s-' + ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][now.getMonth()]);
+})();
+</script>
 </head>
 <body>
 <template id="scene-1"><svg class="cubes" data-scene="1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -244,22 +276,22 @@
         <button type="submit">Sign on</button>
         <p class="msg" role="alert"></p>
     </form>-->
-    <p class="foot"><a href="https://wrksys.com">© WRKSYS INC.</a></p>
-    <!--<p class="sys">System: WRKSYS.COM</p>-->
 </main>
+<div class="oia">
+    <span class="system">System: <b>WRKSYS.COM</b></span>
+    <a class="powered" href="https://wrksys.com">© <b>WRKSYS INC.</b></a>
+    <span class="clock" id="clock">&nbsp;</span>
+</div>
 <script>
 (function () {
-    var html = document.documentElement;
-    // the look: ?look=… tries another one (the list in the note at the top)
-    var looks = ['carbon', 'carbon-warm', 'inv', 'alto', 'dos', 'as400', 'bloomberg', 'macse'];
-    var asked = new URLSearchParams(location.search).get('look');
-    if (looks.indexOf(asked) >= 0) { looks.forEach(function (l) { html.classList.remove(l); }); html.classList.add(asked); }
-    // the sky, by this computer's clock: the sun by day, the moon and stars at night (Montreal's hours, roughly, by month);
-    // snow in winter, blossoms in spring, fireflies in summer
-    var SUN = [[7.5, 16.7], [7, 17.4], [6.3, 18], [6.3, 19.6], [5.5, 20.2], [5.1, 20.75], [5.3, 20.7], [6, 20], [6.7, 19.1], [7.3, 18.2], [6.9, 16.5], [7.5, 16.25]];
-    var now = new Date(), hour = now.getHours() + now.getMinutes() / 60, sun = SUN[now.getMonth()];
-    html.classList.add(hour >= sun[0] && hour < sun[1] - 0.25 ? 't-day' : 't-night');
-    html.classList.add('s-' + ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][now.getMonth()]);
+    // (the look and the sky: the script in <head>)
+    // the clock in the status line: MM/DD/YY  HH:MM, on this computer's time (as armfs.net's)
+    var clock = document.getElementById('clock');
+    function tick() {
+        var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+        clock.textContent = p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + String(d.getFullYear()).slice(2) + '  ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    tick(); setInterval(tick, 15000);
     // one of the nine scenes, never the one this browser saw last
     var last = null;
     try { last = localStorage.getItem('wrksys-scene'); } catch (e) {}
