@@ -2,7 +2,8 @@
 <!-- WRKCLI · work with clients: the sign-on, as on the CRM (theme/login.html), for wrkcli.com. Not live yet: Sign on says
      "WRKCLI is coming soon!" on the message line. One self-contained page: HTML, CSS, the nine background scenes (one at
      random each visit, never the last one) and a few lines of script. Fonts: Monoton and IBM Plex Mono (Google Fonts).
-     THE LOOK: charcoal on light gray, the tagline blue ("inv"). Another: change "inv" on <html> below to carbon (IBM
+     THE LOOK: MODERN by day, always light, day and night (user, 2026-12-02: "WRKCLI always light"; WRKSYS's is always
+     dark): charcoal on light gray, the tagline blue ("inv"). Another: change "inv" on <html> below to carbon (IBM
      Carbon blue), carbon-warm, alto, dos, as400, bloomberg (those four: white on black) or macse — or try one in the
      browser with ?look=carbon at the end of the address. The icons are in images/: WRKSYS's prompt in MODERN's blue on its
      black (user: "give WRKCLI the blue or white icon"; WRKSYS keeps its green). At the foot, the status line as armfs.net's:
@@ -298,8 +299,9 @@
         var em = Math.min(0.5, Math.max(0.15, (mark.getBoundingClientRect().width * 0.88 - bare) / (letters - 1) / size));
         tag.style.letterSpacing = em + 'em'; tag.style.marginRight = -em + 'em';
     });
-    // no sign-in yet: Sign on, with or without a user and password, says so on the message line
-    document.getElementById('signon').addEventListener('submit', function (e) {
+    // no sign-in yet: Sign on, with or without a user and password, says so on the message line (when the form is there)
+    var form = document.getElementById('signon');
+    if (form) form.addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = document.querySelector('.msg');
         msg.textContent = 'WRKCLI is coming soon!';
