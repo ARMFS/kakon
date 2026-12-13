@@ -2,127 +2,824 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-    <title>KAKON</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23163E6C'/%3E%3C/svg%3E">
+    <title>David Kakon</title>
+
+    <!-- Google Fonts: PT Serif (Name & Math) & PT Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration for Architectural Blueprint Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"PT Serif"', 'Georgia', 'serif'],
+                        sans: ['"PT Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        blueprint: '#12355B',
+                        blueprintDeep: '#0B223C',
+                        blueprintLight: '#1A497A',
+                        chalk: '#F7FAFD',
+                        ice: '#B8D4F0',
+                        cyanLine: '#7CB7EC',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        body, html {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            background-color: black;
-            overflow: hidden;
+        /* Architectural blueprint / carbon-blue radial gradient background */
+        body {
+            background: radial-gradient(circle at 50% 45%, #1A497A 0%, #12355B 52%, #0B223C 100%);
+            color: #F7FAFD;
+            overflow-x: hidden;
         }
 
-        .bg {
-            background-image: url("/hello.gif");
-            height: 100vh;
-            width: 100vw;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-            
-            /* Camera lens setup */
-            -webkit-perspective: 1000px;
-            perspective: 1000px; 
-            
-            display: grid;
-            place-items: center;
+        /* Smooth fade-in entrance animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .tunnel {
-            display: grid;
-            place-items: center;
-            -webkit-transform-style: preserve-3d;
-            transform-style: preserve-3d;
-            -webkit-animation: breathe 8s infinite alternate ease-in-out;
-            animation: breathe 8s infinite alternate ease-in-out;
+        .animate-fade-up {
+            animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        .tunnel span {
-            /* This forces all layers to stack perfectly in the center */
-            grid-area: 1 / 1; 
-            
-            color: pink;
-            font-weight: 900;
-            font-size: clamp(50px, 18vw, 150px); 
-            letter-spacing: 1vw; 
-            text-transform: uppercase;
-            white-space: nowrap;
-            
-            /* The watery neon effect */
-            mix-blend-mode: screen; 
-            
-            /* Keeps things crisp on Retina displays */
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            -webkit-font-smoothing: antialiased;
+        .animate-fade-up-delayed {
+            opacity: 0;
+            animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
         }
 
-        /* 3D Depth Layers */
-        .tunnel span:nth-child(1) { 
-            -webkit-transform: translateZ(-1000px); 
-            transform: translateZ(-1000px); 
-            opacity: 0.1; 
-            -webkit-filter: blur(12px); 
-            filter: blur(12px); 
-        }
-        .tunnel span:nth-child(2) { 
-            -webkit-transform: translateZ(-700px); 
-            transform: translateZ(-700px); 
-            opacity: 0.3; 
-            -webkit-filter: blur(8px); 
-            filter: blur(8px); 
-        }
-        .tunnel span:nth-child(3) { 
-            -webkit-transform: translateZ(-400px); 
-            transform: translateZ(-400px); 
-            opacity: 0.5; 
-            -webkit-filter: blur(4px); 
-            filter: blur(4px); 
-        }
-        .tunnel span:nth-child(4) { 
-            -webkit-transform: translateZ(-150px); 
-            transform: translateZ(-150px); 
-            opacity: 0.8; 
-            -webkit-filter: blur(1px); 
-            filter: blur(1px); 
-        }
-        
-        /* The Front "Core" Layer */
-        .tunnel span:nth-child(5) { 
-            -webkit-transform: translateZ(0px); 
-            transform: translateZ(0px); 
-            color: #ffffff; /* White center for neon pop */
-            opacity: 1; 
-            text-shadow: 0 0 25px rgba(255, 192, 203, 0.9);
-        }
-
-        /* Animation for the floating tunnel effect */
-        @-webkit-keyframes breathe {
-            0% { -webkit-transform: rotateX(4deg) rotateY(-8deg) translateZ(-100px); }
-            100% { -webkit-transform: rotateX(-4deg) rotateY(8deg) translateZ(100px); }
-        }
-
-        @keyframes breathe {
-            0% { transform: rotateX(4deg) rotateY(-8deg) translateZ(-100px); }
-            100% { transform: rotateX(-4deg) rotateY(8deg) translateZ(100px); }
+        .animate-fade-up-late {
+            opacity: 0;
+            animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
         }
     </style>
 </head>
-<body>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between relative selection:bg-cyanLine/30 selection:text-white">
 
-    <div class="bg">
-        <div class="tunnel">
-            <span>KAKON</span>
-            <span>KAKON</span>
-            <span>KAKON</span>
-            <span>KAKON</span>
-            <span>KAKON</span>
+    <!-- Full-Viewport Interactive Mathematical & Geometric Blueprint Canvas -->
+    <canvas id="mathCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+    <!-- Gentle Radial Blueprint Halo behind center text for razor-sharp legibility -->
+    <div
+        class="fixed inset-0 pointer-events-none z-0"
+        style="background: radial-gradient(ellipse 48% 42% at 50% 50%, rgba(16, 48, 84, 0.88) 0%, rgba(16, 48, 84, 0.62) 48%, rgba(16, 48, 84, 0.0) 100%);"
+        aria-hidden="true"
+    ></div>
+
+    <!-- Minimal Top Accent -->
+    <header class="relative z-10 w-full pt-8 px-6 flex justify-center">
+        <div class="w-1.5 h-1.5 rounded-full bg-white/75"></div>
+    </header>
+
+    <!-- Main Centered Calling Card -->
+    <main class="relative z-10 flex-grow flex flex-col items-center justify-center px-6 py-16 text-center max-w-2xl mx-auto w-full">
+
+        <!-- Tagline -->
+        <p class="animate-fade-up text-xs sm:text-sm uppercase tracking-[0.28em] text-ice/90 font-normal mb-5">
+            STRENGTH IN NUMBERS
+        </p>
+
+        <!-- Name (PT Serif, stacked on mobile) -->
+        <h1 class="animate-fade-up font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.06em] text-white leading-[1.1] sm:leading-tight uppercase select-all">
+            <span class="block sm:inline">David</span><span class="hidden sm:inline"> </span><span class="block sm:inline">Kakon</span>
+        </h1>
+
+        <!-- Academic Credential -->
+        <p class="animate-fade-up text-xs sm:text-sm uppercase tracking-[0.22em] text-cyanLine font-bold mt-4">
+            Math Honours, B.Sc.
+        </p>
+
+        <!-- Crisp White Blueprint Geometric Divider -->
+        <div class="animate-fade-up-delayed flex items-center justify-center gap-3 my-8 w-full max-w-xs" aria-hidden="true">
+            <span class="h-px flex-grow bg-gradient-to-r from-transparent via-white/55 to-white/85"></span>
+            <svg class="w-3.5 h-3.5 text-white/90" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+                <rect x="8" y="1.5" width="9.19" height="9.19" transform="rotate(45 8 1.5)" />
+                <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="h-px flex-grow bg-gradient-to-l from-transparent via-white/55 to-white/85"></span>
         </div>
-    </div>
 
+        <!-- Firm & Practice -->
+        <div class="animate-fade-up-delayed flex flex-col items-center mb-10">
+            <p class="text-base sm:text-lg text-white/95 font-normal tracking-wide">
+                Armstrong Financial Services
+            </p>
+            <p class="text-xs sm:text-sm text-ice/85 font-normal tracking-[0.08em] mt-1">
+                Life Insurance &amp; Estate Planning
+            </p>
+        </div>
+
+        <!-- Direct Email Contact Link -->
+        <div class="animate-fade-up-late flex flex-col items-center gap-2.5">
+            <a
+                href="mailto:david@kakon.ca"
+                class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg bg-blueprintDeep/55 backdrop-blur-sm border border-white/30 text-white hover:border-white hover:bg-white/10 transition-all duration-300 shadow-sm"
+            >
+                <svg class="w-4 h-4 text-cyanLine group-hover:text-white transition-colors duration-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                </svg>
+                <span class="relative text-sm sm:text-base font-normal tracking-wide">
+                    david@kakon.ca
+                    <span class="block h-px w-0 bg-white group-hover:w-full transition-all duration-300"></span>
+                </span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 w-full py-6 px-6 text-center">
+        <p class="text-xs tracking-widest text-ice/70">
+            &copy; 2026 Armstrong Financial Services Inc.
+        </p>
+    </footer>
+
+    <!-- Interactive Mathematical Blueprint Canvas -->
+    <script>
+        (function () {
+            const canvas = document.getElementById('mathCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let width = 0;
+            let height = 0;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            // Mouse tracking for parallax & nearby vertex highlighting
+            let mouseX = -9999;
+            let mouseY = -9999;
+            let normMouseX = 0;
+            let normMouseY = 0;
+            let smoothMouseX = 0;
+            let smoothMouseY = 0;
+
+            // Architectural blueprint white & ice-cyan drafting ink palette
+            const INK = {
+                minorGrid: 'rgba(255, 255, 255, 0.08)',
+                majorGrid: 'rgba(255, 255, 255, 0.18)',
+                axis: 'rgba(255, 255, 255, 0.30)',
+                primary: 'rgba(255, 255, 255, 0.44)',
+                primarySoft: 'rgba(255, 255, 255, 0.24)',
+                accent: 'rgba(147, 206, 255, 0.62)',
+                accentSoft: 'rgba(147, 206, 255, 0.28)',
+                accentFill: 'rgba(147, 206, 255, 0.11)',
+                label: 'rgba(240, 248, 255, 0.56)',
+                labelLight: 'rgba(240, 248, 255, 0.30)'
+            };
+
+            // Drifting classical mathematical notations & formulas
+            const notations = [
+                { text: 'φ = 1.618',      rx: 0.78, ry: 0.14, size: 17, speed: 0.00042, amp: 8,  phase: 0.4, depth: 1.1 },
+                { text: 'Σ',              rx: 0.12, ry: 0.16, size: 26, speed: 0.00036, amp: 10, phase: 1.7, depth: 0.9 },
+                { text: '∫ f(x) dx',      rx: 0.84, ry: 0.52, size: 18, speed: 0.00032, amp: 9,  phase: 3.1, depth: 1.2 },
+                { text: 'e^(iπ) + 1 = 0', rx: 0.15, ry: 0.54, size: 16, speed: 0.00038, amp: 7,  phase: 2.3, depth: 1.0 },
+                { text: '∂y / ∂x',        rx: 0.86, ry: 0.84, size: 17, speed: 0.00045, amp: 8,  phase: 4.5, depth: 1.1 },
+                { text: 'π',              rx: 0.28, ry: 0.11, size: 24, speed: 0.00048, amp: 6,  phase: 0.9, depth: 0.8 },
+                { text: '∞',              rx: 0.68, ry: 0.88, size: 24, speed: 0.00035, amp: 7,  phase: 5.2, depth: 0.9 },
+                { text: 'Δ',              rx: 0.34, ry: 0.87, size: 20, speed: 0.00040, amp: 7,  phase: 1.2, depth: 1.0 },
+                { text: '√2',             rx: 0.07, ry: 0.38, size: 18, speed: 0.00044, amp: 8,  phase: 2.8, depth: 0.85 },
+                { text: 'σ²',             rx: 0.25, ry: 0.72, size: 17, speed: 0.00037, amp: 6,  phase: 3.9, depth: 1.15 },
+                { text: 'μ',              rx: 0.17, ry: 0.86, size: 19, speed: 0.00039, amp: 6,  phase: 4.8, depth: 0.95 },
+                { text: 'α, β',           rx: 0.63, ry: 0.13, size: 16, speed: 0.00041, amp: 7,  phase: 0.2, depth: 1.05 },
+                { text: 'θ',              rx: 0.24, ry: 0.34, size: 19, speed: 0.00046, amp: 6,  phase: 5.7, depth: 1.1 },
+                { text: '∑ n=1..∞',       rx: 0.90, ry: 0.30, size: 15, speed: 0.00034, amp: 8,  phase: 1.9, depth: 0.9 }
+            ];
+
+            // Store key geometric vertices each frame for subtle cursor proximity glow
+            let interactiveVertices = [];
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            // -----------------------------------------------------------------
+            // 1. Architectural Blueprint Grid, Axes & Tick Marks
+            // -----------------------------------------------------------------
+            function drawCoordinateGrid(px, py) {
+                const minorStep = width < 640 ? 36 : 44;
+                const majorEvery = 4;
+                const originX = width * 0.5 + px * 0.25;
+                const originY = height * 0.5 + py * 0.25;
+
+                ctx.save();
+
+                // Vertical lines
+                const startCol = Math.floor(-originX / minorStep) - 1;
+                const endCol = Math.ceil((width - originX) / minorStep) + 1;
+                for (let i = startCol; i <= endCol; i++) {
+                    const x = originX + i * minorStep;
+                    const isMajor = i % majorEvery === 0;
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.strokeStyle = isMajor ? INK.majorGrid : INK.minorGrid;
+                    ctx.lineWidth = isMajor ? 1 : 0.65;
+                    ctx.stroke();
+                }
+
+                // Horizontal lines
+                const startRow = Math.floor(-originY / minorStep) - 1;
+                const endRow = Math.ceil((height - originY) / minorStep) + 1;
+                for (let j = startRow; j <= endRow; j++) {
+                    const y = originY + j * minorStep;
+                    const isMajor = j % majorEvery === 0;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.strokeStyle = isMajor ? INK.majorGrid : INK.minorGrid;
+                    ctx.lineWidth = isMajor ? 1 : 0.65;
+                    ctx.stroke();
+                }
+
+                // Primary X & Y axes
+                ctx.strokeStyle = INK.axis;
+                ctx.lineWidth = 1.15;
+
+                ctx.beginPath();
+                ctx.moveTo(0, originY);
+                ctx.lineTo(width, originY);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(originX, 0);
+                ctx.lineTo(originX, height);
+                ctx.stroke();
+
+                // Tick marks along axes
+                ctx.lineWidth = 1;
+                for (let i = startCol; i <= endCol; i++) {
+                    if (i === 0) continue;
+                    const x = originX + i * minorStep;
+                    const tickLen = i % majorEvery === 0 ? 6 : 3;
+                    ctx.beginPath();
+                    ctx.moveTo(x, originY - tickLen);
+                    ctx.lineTo(x, originY + tickLen);
+                    ctx.stroke();
+                }
+                for (let j = startRow; j <= endRow; j++) {
+                    if (j === 0) continue;
+                    const y = originY + j * minorStep;
+                    const tickLen = j % majorEvery === 0 ? 6 : 3;
+                    ctx.beginPath();
+                    ctx.moveTo(originX - tickLen, y);
+                    ctx.lineTo(originX + tickLen, y);
+                    ctx.stroke();
+                }
+
+                // Highlight nearby major grid intersections near cursor
+                if (mouseX > -1000) {
+                    const radius = 150;
+                    const majorStep = minorStep * majorEvery;
+                    const cStart = Math.floor((mouseX - radius - originX) / majorStep);
+                    const cEnd = Math.ceil((mouseX + radius - originX) / majorStep);
+                    const rStart = Math.floor((mouseY - radius - originY) / majorStep);
+                    const rEnd = Math.ceil((mouseY + radius - originY) / majorStep);
+
+                    for (let c = cStart; c <= cEnd; c++) {
+                        for (let r = rStart; r <= rEnd; r++) {
+                            const gx = originX + c * majorStep;
+                            const gy = originY + r * majorStep;
+                            const dist = Math.hypot(gx - mouseX, gy - mouseY);
+                            if (dist < radius) {
+                                const alpha = (1 - dist / radius) * 0.7;
+                                ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+                                ctx.beginPath();
+                                ctx.arc(gx, gy, 2.8, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+                        }
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 2. Golden Ratio / Fibonacci Spiral & Nested Rectangles (Top-Right)
+            // -----------------------------------------------------------------
+            function drawGoldenSpiral(t, px, py) {
+                const scale = Math.min(width, height) * (width < 640 ? 0.24 : 0.28);
+                const cx = width * 0.81 + px * 0.6;
+                const cy = height * 0.27 + py * 0.6;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(Math.sin(t * 0.00025) * 0.035);
+
+                const phi = 1.61803398875;
+                let rectW = scale * phi;
+                let rectH = scale;
+                let x = -rectW * 0.5;
+                let y = -rectH * 0.5;
+
+                // Outer golden rectangle
+                ctx.strokeStyle = INK.primary;
+                ctx.lineWidth = 1.25;
+                ctx.strokeRect(x, y, rectW, rectH);
+
+                // Subtle diagonal construction line
+                ctx.save();
+                ctx.setLineDash([4, 5]);
+                ctx.strokeStyle = INK.primarySoft;
+                ctx.lineWidth = 0.9;
+                ctx.beginPath();
+                ctx.moveTo(x, y + rectH);
+                ctx.lineTo(x + rectW, y);
+                ctx.stroke();
+                ctx.restore();
+
+                let curX = x;
+                let curY = y;
+                let curW = rectW;
+                let curH = rectH;
+
+                for (let step = 0; step < 7; step++) {
+                    const dir = step % 4;
+                    let s, arcCx, arcCy, startAngle, endAngle;
+
+                    if (dir === 0) {
+                        s = curH;
+                        ctx.strokeStyle = INK.primarySoft;
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(curX, curY, s, s);
+                        arcCx = curX + s;
+                        arcCy = curY + s;
+                        startAngle = Math.PI;
+                        endAngle = Math.PI * 1.5;
+                        curX += s;
+                        curW -= s;
+                    } else if (dir === 1) {
+                        s = curW;
+                        ctx.strokeStyle = INK.primarySoft;
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(curX, curY, s, s);
+                        arcCx = curX;
+                        arcCy = curY + s;
+                        startAngle = Math.PI * 1.5;
+                        endAngle = Math.PI * 2;
+                        curY += s;
+                        curH -= s;
+                    } else if (dir === 2) {
+                        s = curH;
+                        ctx.strokeStyle = INK.primarySoft;
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(curX + curW - s, curY, s, s);
+                        arcCx = curX + curW - s;
+                        arcCy = curY;
+                        startAngle = 0;
+                        endAngle = Math.PI * 0.5;
+                        curW -= s;
+                    } else {
+                        s = curW;
+                        ctx.strokeStyle = INK.primarySoft;
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(curX, curY + curH - s, s, s);
+                        arcCx = curX + s;
+                        arcCy = curY + curH - s;
+                        startAngle = Math.PI * 0.5;
+                        endAngle = Math.PI;
+                        curH -= s;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(arcCx, arcCy, s, startAngle, endAngle);
+                    ctx.strokeStyle = INK.accent;
+                    ctx.lineWidth = 1.7;
+                    ctx.stroke();
+
+                    if (step < 4) {
+                        interactiveVertices.push({ x: cx + arcCx, y: cy + arcCy });
+                    }
+                }
+
+                ctx.font = 'italic 13px "PT Serif", Georgia, serif';
+                ctx.fillStyle = INK.label;
+                ctx.textAlign = 'center';
+                ctx.fillText('a / b = (a + b) / a = φ', 0, rectH * 0.5 + 18);
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 3. Compass & Straightedge Geometric Constructions (Top-Left)
+            // -----------------------------------------------------------------
+            function drawCompassConstructions(t, px, py) {
+                const R = Math.min(width, height) * (width < 640 ? 0.14 : 0.16);
+                const cx = width * 0.18 + px * 0.7;
+                const cy = height * 0.26 + py * 0.7;
+                const slowRot = t * 0.00014;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                // Primary compass circle
+                ctx.strokeStyle = INK.primary;
+                ctx.lineWidth = 1.25;
+                ctx.beginPath();
+                ctx.arc(0, 0, R, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Secondary intersecting Vesica Piscis circle
+                const offset = R * 0.72;
+                ctx.strokeStyle = INK.primarySoft;
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.arc(offset, 0, R * 0.85, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Dashed construction circle
+                ctx.save();
+                ctx.setLineDash([5, 5]);
+                ctx.strokeStyle = INK.labelLight;
+                ctx.lineWidth = 0.95;
+                ctx.beginPath();
+                ctx.arc(0, 0, R * 1.24, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+
+                // Inscribed rotating triangle
+                const pts = [];
+                for (let i = 0; i < 3; i++) {
+                    const ang = slowRot + (i * Math.PI * 2) / 3 - Math.PI / 2;
+                    pts.push({ x: Math.cos(ang) * R, y: Math.sin(ang) * R });
+                }
+
+                ctx.strokeStyle = INK.accent;
+                ctx.lineWidth = 1.35;
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                ctx.lineTo(pts[1].x, pts[1].y);
+                ctx.lineTo(pts[2].x, pts[2].y);
+                ctx.closePath();
+                ctx.stroke();
+
+                // Dashed altitude line & 90° right-angle marker
+                const midX = (pts[1].x + pts[2].x) * 0.5;
+                const midY = (pts[1].y + pts[2].y) * 0.5;
+                ctx.save();
+                ctx.setLineDash([3, 4]);
+                ctx.strokeStyle = INK.label;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                ctx.lineTo(midX, midY);
+                ctx.stroke();
+                ctx.restore();
+
+                // Small 90° right-angle square at base midpoint
+                const ux = pts[2].x - pts[1].x;
+                const uy = pts[2].y - pts[1].y;
+                const uLen = Math.hypot(ux, uy) || 1;
+                const nx = ux / uLen;
+                const ny = uy / uLen;
+                const vx = pts[0].x - midX;
+                const vy = pts[0].y - midY;
+                const vLen = Math.hypot(vx, vy) || 1;
+                const mx = vx / vLen;
+                const my = vy / vLen;
+                const sq = 9;
+
+                ctx.strokeStyle = INK.label;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(midX + nx * sq, midY + ny * sq);
+                ctx.lineTo(midX + nx * sq + mx * sq, midY + ny * sq + my * sq);
+                ctx.lineTo(midX + mx * sq, midY + my * sq);
+                ctx.stroke();
+
+                // Angle arc (θ) at center
+                ctx.strokeStyle = INK.accent;
+                ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.arc(0, 0, R * 0.28, -0.55, 0.35);
+                ctx.stroke();
+
+                ctx.font = 'italic 14px "PT Serif", Georgia, serif';
+                ctx.fillStyle = INK.label;
+                ctx.fillText('θ', R * 0.33, 4);
+
+                // Vertex dots
+                ctx.fillStyle = INK.accent;
+                pts.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    interactiveVertices.push({ x: cx + p.x, y: cy + p.y });
+                });
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 4. Undulating Sine & Cosine Waves (Spanning Width)
+            // -----------------------------------------------------------------
+            function drawTrigWaves(t, px, py) {
+                const baseY = height * 0.62 + py * 0.4;
+                const amp1 = Math.min(height * 0.055, 42);
+                const amp2 = Math.min(height * 0.038, 28);
+                const freq1 = (Math.PI * 2) / Math.max(width * 0.55, 420);
+                const freq2 = (Math.PI * 2) / Math.max(width * 0.42, 340);
+
+                ctx.save();
+
+                ctx.beginPath();
+                for (let x = -20; x <= width + 20; x += 6) {
+                    const y = baseY + Math.sin((x - px * 0.5) * freq1 + t * 0.00055) * amp1;
+                    if (x === -20) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = INK.primarySoft;
+                ctx.lineWidth = 1.3;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                for (let x = -20; x <= width + 20; x += 6) {
+                    const y = baseY + 26 + Math.cos((x - px * 0.3) * freq2 - t * 0.00042) * amp2;
+                    if (x === -20) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = INK.accentSoft;
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 5. Gaussian Bell Curve (Normal Distribution) (Bottom-Left)
+            // -----------------------------------------------------------------
+            function drawGaussianCurve(t, px, py) {
+                const curveW = Math.min(width * 0.34, 340);
+                const curveH = Math.min(height * 0.16, 120);
+                const cx = width * 0.21 + px * 0.55;
+                const baseY = height * 0.85 + py * 0.55;
+
+                const sigma = curveW * (0.175 + Math.sin(t * 0.0005) * 0.012);
+
+                ctx.save();
+
+                ctx.strokeStyle = INK.axis;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(cx - curveW * 0.56, baseY);
+                ctx.lineTo(cx + curveW * 0.56, baseY);
+                ctx.stroke();
+
+                // Shaded area under curve within ±1σ
+                ctx.beginPath();
+                ctx.moveTo(cx - sigma, baseY);
+                for (let dx = -sigma; dx <= sigma; dx += 3) {
+                    const y = baseY - curveH * Math.exp(-(dx * dx) / (2 * sigma * sigma));
+                    ctx.lineTo(cx + dx, y);
+                }
+                ctx.lineTo(cx + sigma, baseY);
+                ctx.closePath();
+                ctx.fillStyle = INK.accentFill;
+                ctx.fill();
+
+                // Full Gaussian bell curve stroke
+                ctx.beginPath();
+                for (let dx = -curveW * 0.52; dx <= curveW * 0.52; dx += 3) {
+                    const y = baseY - curveH * Math.exp(-(dx * dx) / (2 * sigma * sigma));
+                    if (dx === -curveW * 0.52) ctx.moveTo(cx + dx, y);
+                    else ctx.lineTo(cx + dx, y);
+                }
+                ctx.strokeStyle = INK.primary;
+                ctx.lineWidth = 1.65;
+                ctx.stroke();
+
+                const markers = [
+                    { offset: 0, label: 'μ' },
+                    { offset: -sigma, label: '-σ' },
+                    { offset: sigma, label: '+σ' }
+                ];
+
+                ctx.font = 'italic 13px "PT Serif", Georgia, serif';
+                ctx.fillStyle = INK.label;
+                ctx.textAlign = 'center';
+
+                markers.forEach(m => {
+                    const mx = cx + m.offset;
+                    const my = baseY - curveH * Math.exp(-(m.offset * m.offset) / (2 * sigma * sigma));
+                    ctx.save();
+                    ctx.setLineDash([3, 4]);
+                    ctx.strokeStyle = m.offset === 0 ? INK.accent : INK.primarySoft;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(mx, baseY);
+                    ctx.lineTo(mx, my);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.fillText(m.label, mx, baseY + 15);
+                    interactiveVertices.push({ x: mx, y: my });
+                });
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 6. Animated Calculus Curve with Live Tangent & Δx / Δy Triangle (Bottom-Right)
+            // -----------------------------------------------------------------
+            function drawCalculusTangent(t, px, py) {
+                const boxW = Math.min(width * 0.32, 320);
+                const boxH = Math.min(height * 0.16, 125);
+                const cx = width * 0.79 + px * 0.65;
+                const cy = height * 0.78 + py * 0.65;
+
+                function f(u) {
+                    return 0.45 * Math.sin(u * 2.1) + 0.25 * u;
+                }
+                function df(u) {
+                    return 0.45 * 2.1 * Math.cos(u * 2.1) + 0.25;
+                }
+
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                ctx.beginPath();
+                const steps = 60;
+                for (let i = 0; i <= steps; i++) {
+                    const u = -1 + (2 * i) / steps;
+                    const x = u * (boxW * 0.5);
+                    const y = -f(u) * boxH;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = INK.primary;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                const u0 = Math.sin(t * 0.00048) * 0.68;
+                const x0 = u0 * (boxW * 0.5);
+                const y0 = -f(u0) * boxH;
+
+                const slope = -(df(u0) * boxH) / (boxW * 0.5);
+                const tangentHalf = Math.min(boxW * 0.28, 78);
+
+                ctx.strokeStyle = INK.accent;
+                ctx.lineWidth = 1.35;
+                ctx.beginPath();
+                ctx.moveTo(x0 - tangentHalf, y0 - slope * tangentHalf);
+                ctx.lineTo(x0 + tangentHalf, y0 + slope * tangentHalf);
+                ctx.stroke();
+
+                const dx = Math.min(boxW * 0.15, 42);
+                const dy = slope * dx;
+                ctx.save();
+                ctx.setLineDash([3, 3]);
+                ctx.strokeStyle = INK.label;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(x0, y0);
+                ctx.lineTo(x0 + dx, y0);
+                ctx.lineTo(x0 + dx, y0 + dy);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.font = 'italic 12px "PT Serif", Georgia, serif';
+                ctx.fillStyle = INK.label;
+                ctx.textAlign = 'center';
+                ctx.fillText('Δx', x0 + dx * 0.5, y0 + (dy >= 0 ? -6 : 13));
+                ctx.textAlign = 'left';
+                ctx.fillText('Δy', x0 + dx + 5, y0 + dy * 0.5 + 4);
+
+                ctx.fillStyle = INK.accent;
+                ctx.beginPath();
+                ctx.arc(x0, y0, 3.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(18, 53, 91, 0.9)';
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+
+                interactiveVertices.push({ x: cx + x0, y: cy + y0 });
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 7. Drifting Classical Mathematical Notations
+            // -----------------------------------------------------------------
+            function drawNotations(t, px, py) {
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                notations.forEach(n => {
+                    const x = width * n.rx + px * n.depth + Math.cos(t * n.speed + n.phase) * n.amp;
+                    const y = height * n.ry + py * n.depth + Math.sin(t * n.speed * 1.15 + n.phase) * n.amp;
+
+                    let alpha = 0.44;
+                    if (mouseX > -1000) {
+                        const d = Math.hypot(x - mouseX, y - mouseY);
+                        if (d < 160) {
+                            alpha += (1 - d / 160) * 0.34;
+                        }
+                    }
+
+                    ctx.font = `italic ${n.size}px "PT Serif", Georgia, serif`;
+                    ctx.fillStyle = `rgba(240, 248, 255, ${alpha.toFixed(3)})`;
+                    ctx.fillText(n.text, x, y);
+                });
+
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // 8. Soft Cursor Proximity Glow on Geometric Vertices
+            // -----------------------------------------------------------------
+            function drawVertexHighlights() {
+                if (mouseX < -1000) return;
+                ctx.save();
+                const radius = 170;
+                for (let i = 0; i < interactiveVertices.length; i++) {
+                    const v = interactiveVertices[i];
+                    const dist = Math.hypot(v.x - mouseX, v.y - mouseY);
+                    if (dist < radius) {
+                        const strength = 1 - dist / radius;
+                        ctx.beginPath();
+                        ctx.arc(v.x, v.y, 4 + strength * 6, 0, Math.PI * 2);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${(strength * 0.65).toFixed(3)})`;
+                        ctx.lineWidth = 1.2;
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            // -----------------------------------------------------------------
+            // Main Animation Loop
+            // -----------------------------------------------------------------
+            function animate(time) {
+                smoothMouseX += (normMouseX - smoothMouseX) * 0.045;
+                smoothMouseY += (normMouseY - smoothMouseY) * 0.045;
+
+                const px = smoothMouseX * 18;
+                const py = smoothMouseY * 14;
+
+                ctx.clearRect(0, 0, width, height);
+                interactiveVertices = [];
+
+                drawCoordinateGrid(px, py);
+                drawTrigWaves(time, px, py);
+                drawGoldenSpiral(time, px, py);
+                drawCompassConstructions(time, px, py);
+                drawGaussianCurve(time, px, py);
+                drawCalculusTangent(time, px, py);
+                drawNotations(time, px, py);
+                drawVertexHighlights();
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                normMouseX = (e.clientX / Math.max(width, 1)) * 2 - 1;
+                normMouseY = (e.clientY / Math.max(height, 1)) * 2 - 1;
+            });
+
+            window.addEventListener('mouseleave', () => {
+                mouseX = -9999;
+                mouseY = -9999;
+                normMouseX = 0;
+                normMouseY = 0;
+            });
+
+            window.onload = function () {
+                resize();
+                requestAnimationFrame(animate);
+            };
+        })();
+    </script>
 </body>
 </html>
